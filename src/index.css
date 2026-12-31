@@ -1,0 +1,383 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — SIGNAL / RELIC                                     */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-ink: #0a0a09;
+  --color-coal: #151513;
+  --color-bone: #ede8dc;
+  --color-paper: #d9d1bf;
+  --color-signal: #ff4a17;
+  --color-ash: #9b968a;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color-scheme: dark;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: #3b3831 var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  .section-signal :focus-visible,
+  .focus-ink:focus-visible {
+    outline-color: var(--color-ink);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  /* Hide the native cursor only while the custom cursor is mounted. */
+  html[data-cursor='true'],
+  html[data-cursor='true'] * {
+    cursor: none !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3b3831;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-signal);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lenis smooth scroll                                                */
+/* ------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Texture & atmosphere                                               */
+/* ------------------------------------------------------------------ */
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.bp-grid {
+  background-image:
+    linear-gradient(to right, rgba(237, 232, 220, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 232, 220, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 9, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 9, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+.paper-fiber {
+  background-image: radial-gradient(rgba(10, 10, 9, 0.08) 0.6px, transparent 0.7px);
+  background-size: 7px 7px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography treatments                                              */
+/* ------------------------------------------------------------------ */
+
+.text-stroke-bone {
+  -webkit-text-stroke: 1px rgba(237, 232, 220, 0.42);
+  color: transparent;
+}
+
+.text-stroke-ink {
+  -webkit-text-stroke: 1px rgba(10, 10, 9, 0.45);
+  color: transparent;
+}
+
+.text-stroke-signal {
+  -webkit-text-stroke: 1.5px var(--color-signal);
+  color: transparent;
+}
+
+.text-outline-ink-strong {
+  -webkit-text-stroke: 2px var(--color-ink);
+  color: transparent;
+}
+
+/* Thin highlighted rule drawn across a heading row. */
+.rule-strong {
+  background: var(--color-ink);
+  height: 1px;
+  width: 100%;
+}
+
+/* Skewed editorial tag. */
+.tag-skew {
+  transform: skewX(-10deg);
+}
+.tag-skew > * {
+  transform: skewX(10deg);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Skip link                                                          */
+/* ------------------------------------------------------------------ */
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 120;
+  transform: translateY(-260%);
+  border: 1px solid var(--color-signal);
+  background: var(--color-signal);
+  padding: 0.85rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes & ambient motion                                         */
+/* ------------------------------------------------------------------ */
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stamp-spin {
+  animation: spin360 26s linear infinite;
+}
+
+.stamp-spin-reverse {
+  animation: spin360 30s linear infinite reverse;
+}
+
+.orbit-spin {
+  animation: spin360 96s linear infinite;
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+}
+
+.orbit-spin-reverse {
+  animation: spin360 140s linear infinite reverse;
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+}
+
+.contact-orbit {
+  animation: spin360 64s linear infinite;
+  transform-box: view-box;
+  transform-origin: 400px 400px;
+}
+
+.contact-orbit-reverse {
+  animation: spin360 92s linear infinite reverse;
+  transform-box: view-box;
+  transform-origin: 400px 400px;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  animation: eq-bounce 0.85s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.blink-dot {
+  animation: blink-dot 1.3s steps(2, end) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes drift-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.drift-y {
+  animation: drift-y 3.4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .scroll-cue-line,
+  .eq-bar,
+  .blink-dot,
+  .drift-y,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .contact-orbit,
+  .contact-orbit-reverse {
+    animation: none !important;
+  }
+
+  .scroll-cue-line {
+    transform: none;
+  }
+}
