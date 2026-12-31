@@ -1,5 +1,7 @@
 # NEXUS — Seif Eldin
 
+**Live site:** [seifmomo.github.io/nexus](https://seifmomo.github.io/nexus/)
+
 A portfolio for **Seif Eldin**, Independent Developer & Creative Technologist, art-directed as
 **_SIGNAL / RELIC — The NEXUS Issue_**: a collectible print magazine crossed with a sci-fi instrument
 sheet. Editorial typography, a strict Swiss grid and real-time 3D share one stage — no stock imagery,
@@ -55,6 +57,14 @@ npm run build     # type-check and build for production
 npm run preview   # preview the production build
 npm run lint      # run Oxlint
 ```
+
+## Deployment
+
+Every push to `main` builds and publishes the site to **GitHub Pages** through
+[`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). The workflow sets
+`BASE_PATH=/nexus/` so Vite emits asset URLs for the project subpath; local development stays at `/`.
+To host at a domain root instead (custom domain, Vercel, Netlify, Cloudflare Pages), omit
+`BASE_PATH` or set it to `/`.
 
 ## Make it yours
 
